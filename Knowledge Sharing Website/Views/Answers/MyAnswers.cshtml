@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Knowledge_Sharing_Website.Models.Answer>
+@using Microsoft.AspNetCore.Identity;
+@{
+    ViewData["Title"] = "My Answers";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">My Answers</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't posted any answers yet.
+        </div>
+    }
+    else
+    {
+        @foreach (var answer in Model)
+        {
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                    <!-- Question Title -->
+                    <h5 class="card-title">
+                        <a asp-controller="Questions"
+                           asp-action="Details"
+                           asp-route-id="@answer.QuestionId"
+                           asp-route-answerId="@answer.AnswerId"
+                           class="text-decoration-none text-primary">
+                            @answer.Question?.Title
+                        </a>
+                    </h5>
+
+                    <!-- Answer Content -->
+                    <p class="card-text text-muted" style="max-height: 5.5em; overflow: hidden;">
+                        @answer.Content
+                    </p>
+
+                    <!-- Footer -->
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">
+                            Answered on @answer.CreatedAt?.ToString("dd MMM yyyy hh:mm tt")
+                        </small>
+                        <a asp-controller="Questions"
+                           asp-action="Details"
+                           asp-route-id="@answer.QuestionId"
+                           asp-route-answerId="@answer.AnswerId"
+                           class="btn btn-outline-primary btn-sm">
+                            View Question
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

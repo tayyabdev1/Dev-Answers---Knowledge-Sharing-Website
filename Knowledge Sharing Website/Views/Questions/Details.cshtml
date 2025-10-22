@@ -1,0 +1,73 @@
+﻿@model Tuple<Knowledge_Sharing_Website.Models.Question, Knowledge_Sharing_Website.ViewModels.AnswersViewModel>
+
+@{
+    var question = Model.Item1;
+    var answerModel = Model.Item2;
+    bool isAuthenticated = User.Identity.IsAuthenticated;
+}
+
+<div class="container mt-4">
+
+    <!-- Question -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h3>@question.Title</h3>
+            <div class="question-body">
+                @Html.Raw(ViewBag.ParsedContent)
+            </div>
+
+            <p class="text-muted">Asked by <strong>@question.User.FullName</strong> on @question.CreatedAt?.ToString("dd MMM yyyy")</p>
+
+            @if (!string.IsNullOrEmpty(question.Tags))
+            {
+                foreach (var tag in question.Tags.Split(','))
+                {
+                    <span class="badge bg-secondary me-1">@tag.Trim()</span>
+                }
+            }
+        </div>
+    </div>
+
+    <!-- Answers -->
+    <h4 class="mb-3">@question.Answers.Count Answer(s)</h4>
+    @foreach (var answer in question.Answers.OrderByDescending(a => a.CreatedAt))
+    {
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <p>@answer.Content</p>
+                <div class="text-muted small">
+                    Answered by <strong>@answer.User?.FullName</strong> on @answer.CreatedAt?.ToString("dd MMM yyyy hh:mm tt")
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Post Answer Form -->
+    @if (isAuthenticated)
+    {
+        <div class="card shadow-sm mt-4">
+            <div class="card-body">
+                <h5>Post Your Answer</h5>
+                <form asp-controller="Answers" asp-action="PostAnswer" method="post">
+                    <input type="hidden" name="QuestionId" value="@question.QuestionId" />
+                    <div class="mb-3">
+                        <textarea name="Content" class="form-control" rows="5">@answerModel.Content</textarea>
+                        <span class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Post Answer</button>
+                </form>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info mt-4">
+            <a asp-controller="Accounts" asp-action="Login">Login</a> to post an answer.
+        </div>
+    }
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,45 @@
+﻿@model Knowledge_Sharing_Website.ViewModels.ArticleViewModel
+@{
+    string profilePicPath = string.IsNullOrWhiteSpace(Model.User?.ProfilePic)
+        ? Url.Content("~/ProfilePics/default.png")
+        : Url.Content("~/ProfilePics/" + Model.User.ProfilePic.Trim());
+}
+<div class="container mt-4">
+    <h2>@Model.Title</h2>
+    <p class="text-muted">Category: @Model.Category | Posted on: @Model.CreatedAt?.ToString("dd MMM yyyy")</p>
+
+    @if (!string.IsNullOrEmpty(Model.ImagePath1))
+    {
+        <img src="@Model.ImagePath1" class="img-fluid mb-3" style="max-height: 400px;" />
+    }
+
+    <div class="article-content">
+        @Html.Raw(Model.Content)
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Summary))
+    {
+        <div class="mt-4 p-3 border rounded" style="border-color: #ccc; background-color: #f9f9f9;">
+            <h5 class="mb-2">Summary</h5>
+            <p class="mb-0">@Model.Summary</p>
+        </div>
+    }
+    @if (Model.User != null)
+    {
+        <hr class="my-4" />
+
+        <div class="d-flex align-items-center mt-4">
+            <img src="@profilePicPath"
+                 class="rounded-circle me-3"
+                 style="width: 60px; height: 60px; object-fit: cover;"
+                 alt="Profile Picture" />
+
+            <div>
+                <h6 class="mb-0">Posted by:</h6>
+                <strong>@Model.User.FullName</strong>
+            </div>
+        </div>
+    }
+
+
+</div>

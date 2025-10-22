@@ -1,0 +1,197 @@
+﻿@model Knowledge_Sharing_Website.ViewModels.UserViewModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - DevAnswers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body class="d-flex align-items-center justify-content-center min-vh-100 bg-light">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="bi bi-lightbulb"></i>
+                <div class="logo-text">DevAnswers</div>
+            </div>
+            <h2 class="graphic-title">Join Our Developer Community</h2>
+            <p class="graphic-text">Create an account to ask questions, share knowledge, and connect with developers</p>
+        </div>
+
+        <div class="auth-content">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-subtitle">Fill in the details to get started</p>
+            <form asp-action="SignUp" asp-controller="Accounts" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <div class="form-floating mb-3">
+                    <input asp-for="FullName" class="form-control" placeholder="Full Name" />
+                    <label asp-for="FullName"></label>
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Email" type="email" class="form-control" placeholder="Email Address" />
+                    <label asp-for="Email"></label>
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-floating mb-3 position-relative">
+                    <input asp-for="Password" class="form-control pe-5" placeholder="Password" type="password" id="signupPasswordInput" />
+                    <label asp-for="Password"></label>
+                    <i class="bi bi-eye-slash toggle-password" id="signupTogglePassword"
+                       style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); cursor: pointer;"></i>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+
+                <div class="form-footer mt-3">
+                    Already have an account? <a asp-action="Login" asp-controller="Accounts">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    @section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const signupToggle = document.getElementById("signupTogglePassword");
+        const signupInput = document.getElementById("signupPasswordInput");
+
+        signupToggle.addEventListener("click", function () {
+            const isPassword = signupInput.type === "password";
+            signupInput.type = isPassword ? "text" : "password";
+            signupToggle.classList.toggle("bi-eye");
+            signupToggle.classList.toggle("bi-eye-slash");
+        });
+    });
+</script>
+<style>
+    :root {
+        --primary: #4361ee;
+        --secondary: #3f37c9;
+        --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .auth-container {
+        max-width: 500px;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        background: #fff;
+        overflow: hidden;
+    }
+
+    .auth-header {
+        background: var(--gradient);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+
+        .logo i {
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+    .logo-text {
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .graphic-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+    }
+
+    .graphic-text {
+        font-size: 0.95rem;
+    }
+
+    .auth-content {
+        padding: 30px;
+    }
+
+    .form-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .form-subtitle {
+        font-size: 1rem;
+        margin-bottom: 25px;
+        color: #6c757d;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 1rem;
+    }
+
+    .btn-primary {
+        background: var(--gradient);
+        border: none;
+        border-radius: 12px;
+        padding: 0.8rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+    .form-footer {
+        font-size: 0.95rem;
+        text-align: center;
+    }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+            .form-footer a:hover {
+                text-decoration: underline;
+            }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    @@media (max-width: 576px) {
+        .auth-container
+
+    {
+        border-radius: 15px;
+    }
+
+    .auth-header,
+    .auth-content {
+        padding: 20px;
+    }
+
+    }
+</style>

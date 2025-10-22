@@ -1,0 +1,38 @@
+﻿@model Knowledge_Sharing_Website.ViewModels.QuestionsViewModel
+
+@{
+    ViewData["Title"] = "Edit Question";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Edit Your Question</h2>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="QuestionId" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Tags" class="form-label"></label>
+            <input asp-for="Tags" class="form-control" placeholder="e.g. C#, ASP.NET, MVC" />
+            <span asp-validation-for="Tags" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update Question</button>
+        <a asp-action="MyQuestions" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}

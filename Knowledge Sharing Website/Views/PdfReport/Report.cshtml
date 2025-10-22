@@ -1,0 +1,44 @@
+﻿@model Knowledge_Sharing_Website.ViewModels.PdfReportsViewModel
+
+@{
+    Layout = null;
+}
+
+<div style="font-family: Arial; padding: 20px;">
+    <h2>@Model.Username's Contribution Report</h2>
+
+    <p><strong>Name:</strong> @Model.Username</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+
+    @if (!string.IsNullOrEmpty(Model.Bio))
+    {
+        <p><strong>Bio:</strong> @Model.Bio</p>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.GitHubUsername))
+    {
+        <p><strong>GitHub:</strong> https://github.com/@Model.GitHubUsername</p>
+    }
+
+    <p><strong>Generated At:</strong> @Model.GeneratedAt?.ToString("f")</p>
+    <hr />
+
+    <ul>
+        <li><strong>Questions Asked:</strong> @Model.QuestionsAsked</li>
+        <li><strong>Answers Given:</strong> @Model.AnswersGiven</li>
+        <li><strong>Tutorials Shared:</strong> @Model.TutorialsShared</li>
+    </ul>
+
+    @if (Model.RecentActivities?.Any() == true)
+    {
+        <hr />
+        <h4>Recent Activities:</h4>
+        <ul>
+            @foreach (var activity in Model.RecentActivities)
+            {
+                <li>@activity</li>
+            }
+        </ul>
+    }
+</div>
+

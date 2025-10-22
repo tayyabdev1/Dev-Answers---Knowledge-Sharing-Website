@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Knowledge_Sharing_Website.Models.Question>
+@using Microsoft.AspNetCore.Identity
+@{
+    ViewData["Title"] = "Questions";
+}
+
+<div class="container mt-4">
+    @foreach (var item in Model)
+    {
+        <div class="card mb-3 shadow-sm rounded-3">
+            <div class="row g-0 p-3">
+                <!-- Stats -->
+                <div class="col-md-2 text-center border-end d-flex flex-column justify-content-center align-items-center">
+                    <div class="text-success fw-bold">@item.Answers?.Count() Answers</div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="col-md-10">
+                    <h5>
+                        <a asp-action="Details" asp-route-id="@item.QuestionId" class="text-decoration-none text-primary">
+                            @item.Title
+                        </a>
+                    </h5>
+                    <p class="text-muted mb-1" style="max-height: 3.5em; overflow: hidden;">
+                        @item.Description
+                    </p>
+
+                    <!-- Tags -->
+                    <div class="mb-2">
+                        @if (!string.IsNullOrEmpty(item.Tags))
+                        {
+                            foreach (var tag in item.Tags.Split(','))
+                            {
+                                <span class="badge bg-secondary me-1">@tag.Trim()</span>
+                            }
+                        }
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="d-flex justify-content-between align-items-center">
+                        <small class="text-muted">
+                            @item.CreatedAt?.ToString("dd MMM yyyy") by <strong>@item.User?.FullName</strong>
+                        </small>
+                        <a asp-action="Details" asp-route-id="@item.QuestionId" class="btn btn-outline-primary btn-sm">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
